@@ -79,8 +79,15 @@ float3 lowResSim(float4 pos : SV_POSITION,
 
 	const uint2 relPos = pos.xy % pitch;
 
+	const uint xPorch = pitch.x - xPx;
+	const uint yPorch = pitch.y - yPx;
+	const uint xStart = round(xPorch / 2.0);
+	const uint yStart = round(yPorch / 2.0);
+	const uint xStop  = xPx + xStart;
+	const uint yStop  = yPx + yStart;
+
 	rgb = Buffer::linearize(rgb);
-	rgb *= (relPos.x < xPx && relPos.y < yPx) ? boost : 1.0 - strength;
+	rgb *= ((xStart <= relPos.x && relPos.x < xStop) && (yStart <= relPos.y && relPos.y < yStop)) ? boost : 1.0 - strength;
 	rgb = Buffer::unlinearize(rgb);
 
 	return rgb;
