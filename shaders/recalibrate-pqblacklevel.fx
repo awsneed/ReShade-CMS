@@ -74,4 +74,4 @@ technique blackLevelControl < ui_label = "PQ Black Level Control"; >
 } // namespace ReCalibrate::BlackLevelControl
 } // namespace ReCalibrate
 
-// vim: filetype=shaderslang
+// vim: filetype=hlsl

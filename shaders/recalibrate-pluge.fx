@@ -143,4 +143,4 @@ technique displayPLUGE < ui_label = "PLUGE"; >
 } // namespace ReCalibrate::PLUGE
 } // namespace ReCalibrate
 
-// vim: filetype=shaderslang
+// vim: filetype=hlsl

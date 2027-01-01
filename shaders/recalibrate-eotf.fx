@@ -112,4 +112,4 @@ technique correctEOTF < ui_label = "EOTF Correction"; >
 } // namespace EOTFCorrection
 } // namespace ReCalibrate
 
-// vim: filetype=shaderslang
+// vim: filetype=hlsl
