@@ -3,42 +3,42 @@
 namespace ReShadeCMS {
 namespace EOTFCorrection {
 
-uniform uint srcEOTF <ui_type = "combo";
-                      ui_items = "None \0"
-                                 "sRGB \0"
-                                 "Gamma 2.2 \0"
-                                 "BT.1886 \0"
-                                 #if defined(BUFFER_IS_HDR)
-                                 "PQ \0"
-                                 "HLG \0"
-                                 #endif
-                                 ;
-                      ui_text = "BUFFER_COLOR_SPACE: " BUFFER_COLOR_SPACE_STRING;
-                      ui_label = "Original EOTF";
-                      > = EOTF_DEFAULT;
+uniform uint srcEOTF < ui_type = "combo";
+                       ui_items = "None \0"
+                                  "sRGB \0"
+                                  "Gamma 2.2 \0"
+                                  "BT.1886 \0"
+                                  #if defined(BUFFER_IS_HDR)
+                                  "PQ \0"
+                                  "HLG \0"
+                                  #endif
+                                  ;
+                       ui_text = "BUFFER_COLOR_SPACE: " BUFFER_COLOR_SPACE_STRING;
+                       ui_label = "Original EOTF";
+                       > = EOTF_DEFAULT;
 
-uniform uint dstEOTF <ui_type = "combo";
-                      ui_items = "None \0"
-                                 "sRGB \0"
-                                 "Gamma 2.2 \0"
-                                 "BT.1886 \0"
-                                 #if defined(BUFFER_IS_HDR)
-                                 "PQ \0"
-                                 "HLG \0"
-                                 #endif
-                                 ;
-                      ui_label = "Override EOTF";
-                      > = EOTF_DEFAULT;
+uniform uint dstEOTF < ui_type = "combo";
+                       ui_items = "None \0"
+                                  "sRGB \0"
+                                  "Gamma 2.2 \0"
+                                  "BT.1886 \0"
+                                  #if defined(BUFFER_IS_HDR)
+                                  "PQ \0"
+                                  "HLG \0"
+                                  #endif
+                                  ;
+                       ui_label = "Override EOTF";
+                       > = EOTF_DEFAULT;
 
 #if defined(BUFFER_IS_HDR)
-uniform float diffuse <ui_type = "slider";
-                       ui_min = 1.0;
-                       ui_step = 1.0;
-                       ui_max = 405.0;
-                       ui_label = "SDR White";
-                       ui_units = " nits";
-                       ui_tooltip = "Diffuse white for SDR EOTFs.";
-                       > = 80.0;
+uniform float diffuse < ui_type = "slider";
+                        ui_min = 1.0;
+                        ui_step = 1.0;
+                        ui_max = 405.0;
+                        ui_label = "SDR White";
+                        ui_units = " nits";
+                        ui_tooltip = "Diffuse white for SDR EOTFs.";
+                        > = 80.0;
 #else
 static const float diffuse = 80.0;
 #endif
@@ -100,7 +100,7 @@ float3 correctEOTF(float4 pos : SV_POSITION,
 	return rgb;
 }
 
-technique correctEOTF <ui_label = "EOTF Correction"; >
+technique correctEOTF < ui_label = "EOTF Correction"; >
 {
 	pass p0
 	{

@@ -4,23 +4,23 @@ namespace ReShadeCMS {
 namespace AdjustGamma {
 
 #if defined(BUFFER_IS_HDR)
-uniform float diffuse <ui_type = "slider";
-                       ui_min = 1.0;
-                       ui_step = 1.0;
-                       ui_max = 405.0;
-                       ui_label = "Diffuse White";
-                       ui_units = " nits";
-                       > = 203.0;
+uniform float diffuse < ui_type = "slider";
+                        ui_min = 1.0;
+                        ui_step = 1.0;
+                        ui_max = 405.0;
+                        ui_label = "Diffuse White";
+                        ui_units = " nits";
+                        > = 203.0;
 #else
 static const float diffuse = 1.0;
 #endif
 
-uniform float gamma <ui_type = "slider";
-                     ui_min = 0.155;
-                     ui_step = 0.001;
-                     ui_max = 2.155;
-                     ui_label = "Power";
-                     > = 1.155;
+uniform float gamma < ui_type = "slider";
+                      ui_min = 0.155;
+                      ui_step = 0.001;
+                      ui_max = 2.155;
+                      ui_label = "Power";
+                      > = 1.155;
 
 float3 adjustGamma(float4 pos : SV_POSITION,
                    float2 texcoord : TexCoord) : SV_Target
@@ -39,7 +39,7 @@ float3 adjustGamma(float4 pos : SV_POSITION,
 	return rgb;
 }
 
-technique adjustGamma <ui_label = "Adjust Gamma"; >
+technique adjustGamma < ui_label = "Adjust Gamma"; >
 {
 	pass p0
 	{

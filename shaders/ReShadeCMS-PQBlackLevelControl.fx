@@ -7,25 +7,25 @@ namespace BlackLevelControl {
 	#define RESHADECMS_DEFAULT_DISPLAY_WHITE 1000.0
 #endif
 
-uniform float peak <ui_type = "slider";
-                    ui_min = 80.0;
-                    ui_step = 1.0;
-                    ui_max = 10000.0;
-                    ui_label = "Peak White";
-                    ui_units = " nits";
-                    > = RESHADECMS_DEFAULT_DISPLAY_WHITE;
+uniform float peak < ui_type = "slider";
+                     ui_min = 80.0;
+                     ui_step = 1.0;
+                     ui_max = 10000.0;
+                     ui_label = "Peak White";
+                     ui_units = " nits";
+                     > = RESHADECMS_DEFAULT_DISPLAY_WHITE;
 
 #if !defined(RESHADECMS_DEFAULT_DISPLAY_BLACK)
 	#define RESHADECMS_DEFAULT_DISPLAY_BLACK 0.0
 #endif
 
-uniform float black <ui_type = "slider";
-                     ui_min = 0.0;
-                     ui_step = 0.0001;
-                     ui_max = 5.0;
-                     ui_label = "Black Level";
-                     ui_units = " nits";
-                     > = RESHADECMS_DEFAULT_DISPLAY_BLACK;
+uniform float black < ui_type = "slider";
+                      ui_min = 0.0;
+                      ui_step = 0.0001;
+                      ui_max = 5.0;
+                      ui_label = "Black Level";
+                      ui_units = " nits";
+                      > = RESHADECMS_DEFAULT_DISPLAY_BLACK;
 
 // Applies the BT.814 PQ black level adjustment for non-reference viewing
 // environments. Should be paired with a PLUGE black level pattern to set
@@ -62,7 +62,7 @@ float3 blackLevelControl(float4 pos : SV_POSITION,
 	return rgb;
 }
 
-technique blackLevelControl <ui_label = "PQ Black Level Control"; >
+technique blackLevelControl < ui_label = "PQ Black Level Control"; >
 {
 	pass p0
 	{

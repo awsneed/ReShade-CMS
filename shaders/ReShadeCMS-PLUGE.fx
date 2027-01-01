@@ -93,13 +93,13 @@ static const uint lineJ = 1121;
 }
 
 /*
-uniform float diffuse <ui_type = "slider";
-                       ui_min = 1.0;
-                       ui_step = 1.0;
-                       ui_max = 405.0;
-                       ui_label = "Diffuse White";
-                       ui_units = " nits";
-                       > = 203.0;
+uniform float diffuse < ui_type = "slider";
+                        ui_min = 1.0;
+                        ui_step = 1.0;
+                        ui_max = 405.0;
+                        ui_label = "Diffuse White";
+                        ui_units = " nits";
+                        > = 203.0;
 */
 
 float3 displayPLUGE(float4 pos : SV_POSITION,
@@ -131,7 +131,7 @@ float3 displayPLUGE(float4 pos : SV_POSITION,
 	return rgb;
 }
 
-technique displayPLUGE <ui_label = "PLUGE"; >
+technique displayPLUGE < ui_label = "PLUGE"; >
 {
 	pass p0
 	{
