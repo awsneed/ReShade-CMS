@@ -21,7 +21,7 @@ static const float darkerNorm = (192.0 - limited12BitBlack) / limitedRange;
 } // namespace HDR
 
 namespace UHD8K {
-static const uint2 resolution = uint2(7680, 4320);
+static const uint2 resolution = { 7680, 4320 };
 
 static const uint sampleA = 0;
 static const uint sampleB = 1248;
@@ -45,7 +45,7 @@ static const uint lineJ = 4319;
 }
 
 namespace UHD4K {
-static const uint2 resolution = uint2(3840, 2160);
+static const uint2 resolution = { 3840, 2160 };
 
 static const uint sampleA = 0;
 static const uint sampleB = 624;
@@ -69,7 +69,7 @@ static const uint lineJ = 2159;
 }
 
 namespace HDTV {
-static const uint2 resolution = uint2(1920, 1080);
+static const uint2 resolution = { 1920, 1080 };
 
 static const uint sampleA = 0;
 static const uint sampleB = 312;

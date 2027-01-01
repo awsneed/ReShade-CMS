@@ -64,45 +64,45 @@ _AUTO_FUNC(_S_POW, float);
 
 float2x2 minors(float2x2 m)
 {
-	return float2x2(m._m11, m._m10,
-	                m._m01, m._m00);
+	return float2x2( m._m11, m._m10,
+	                 m._m01, m._m00 );
 };
 
 float3x3 minors(float3x3 m)
 {
-	return float3x3(determinant(float2x2(m._m11, m._m12,
-	                                     m._m21, m._m22)),
-	                determinant(float2x2(m._m10, m._m12,
-	                                     m._m20, m._m22)),
-	                determinant(float2x2(m._m10, m._m11,
-	                                     m._m20, m._m21)),
+	return float3x3( determinant(float2x2( m._m11, m._m12,
+	                                       m._m21, m._m22 )),
+	                 determinant(float2x2( m._m10, m._m12,
+	                                       m._m20, m._m22 )),
+	                 determinant(float2x2( m._m10, m._m11,
+	                                       m._m20, m._m21 )),
 	
-	                determinant(float2x2(m._m01, m._m02,
-	                                     m._m21, m._m22)),
-	                determinant(float2x2(m._m00, m._m02,
-	                                     m._m20, m._m22)),
-	                determinant(float2x2(m._m00, m._m01,
-	                                     m._m20, m._m21)),
+	                 determinant(float2x2( m._m01, m._m02,
+	                                       m._m21, m._m22 )),
+	                 determinant(float2x2( m._m00, m._m02,
+	                                       m._m20, m._m22 )),
+	                 determinant(float2x2( m._m00, m._m01,
+	                                       m._m20, m._m21 )),
 	
-	                determinant(float2x2(m._m01, m._m02,
-	                                     m._m11, m._m12)),
-	                determinant(float2x2(m._m00, m._m02,
-	                                     m._m10, m._m12)),
-	                determinant(float2x2(m._m00, m._m01,
-	                                     m._m10, m._m11)));
+	                 determinant(float2x2( m._m01, m._m02,
+	                                       m._m11, m._m12 )),
+	                 determinant(float2x2( m._m00, m._m02,
+	                                       m._m10, m._m12 )),
+	                 determinant(float2x2( m._m00, m._m01,
+	                                       m._m10, m._m11 )) );
 };
 
 float2x2 cofactors(float2x2 m)
 {
-	return m * float2x2( 1.0, -1.0,
-	                    -1.0,  1.0);
+	return m * float2x2(  1.0, -1.0,
+	                     -1.0,  1.0 );
 };
 
 float3x3 cofactors(float3x3 m)
 {
-	return m * float3x3( 1.0, -1.0,  1.0,
-	                    -1.0,  1.0, -1.0,
-	                     1.0, -1.0,  1.0);
+	return m * float3x3(  1.0, -1.0,  1.0,
+	                     -1.0,  1.0, -1.0,
+	                      1.0, -1.0,  1.0 );
 };
 
 float2x2 adjugate(float2x2 m)
@@ -147,24 +147,23 @@ _CALCULATE_Z(float4, float2x4);
 // colourSpace format: Rows are x y. Columns are r g b w.
 float3x3 deriveNPM(float4x2 xySpecs)
 {
-	float3x2 primaries = float3x2(xySpecs[0],
-	                              xySpecs[1],
-	                              xySpecs[2]);
+	float2x3 primaries = transpose(float3x2( xySpecs[0],
+	                                         xySpecs[1],
+	                                         xySpecs[2] ));
 
 	float2 whitePoint = xySpecs[3];
 
-	float3x3 P = float3x3(primaries._m00_m10_m20,
-	                      primaries._m01_m11_m21,
-	                      calculateZ(transpose(primaries)));
+	float3x3 P = float3x3( primaries,
+	                       calculateZ(primaries) );
 
-	float3 W = float3(whitePoint.x / whitePoint.y,
-	                  1.0,
-	                  calculateZ(whitePoint) / whitePoint.y);
+	float3 W = { whitePoint.x / whitePoint.y,
+	             1.0,
+	             calculateZ(whitePoint) / whitePoint.y };
 	
 	float3 Ci = mul(inverse(P), W);
-	float3x3 C = float3x3(Ci.r,  0.0,  0.0,
-	                       0.0, Ci.g,  0.0,
-	                       0.0,  0.0, Ci.b);
+	float3x3 C = { Ci.r,  0.0,  0.0,
+	                0.0, Ci.g,  0.0,
+	                0.0,  0.0, Ci.b };
 	
 	return mul(P, C);
 };
@@ -175,57 +174,57 @@ float3x3 deriveTRA(float4x2 xySrcSpecs, float4x2 xyDstSpecs)
 };
 
 namespace WhitePoints {
-//static const float2 A =   float2(0.44758, 0.40745);
-//static const float2 D50 = float2(0.34567, 0.35850);
-//static const float2 D55 = float2(0.33242, 0.64743);
-static const float2 D65 = float2(0.31272, 0.32903);
-//static const float2 D75 = float2(0.29902, 0.31485);
-static const float2 D93 = float2(0.28315, 0.29711);
-//static const float2 E =   float2(0.33333, 0.33333);
+//static const float2 A =   { 0.44758, 0.40745 };
+//static const float2 D50 = { 0.34567, 0.35850 };
+//static const float2 D55 = { 0.33242, 0.64743 };
+static const float2 D65 = { 0.31272, 0.32903 };
+//static const float2 D75 = { 0.29902, 0.31485 };
+static const float2 D93 = { 0.28315, 0.29711 };
+//static const float2 E =   { 0.33333, 0.33333 };
 }; // namespace ReShadeCMS::WhitePoints
 
 namespace NTSCU {
-static const float3x2 primaries = float3x2(0.630, 0.340,
-                                           0.310, 0.595,
-                                           0.155, 0.070);
+static const float3x2 primaries = { 0.630, 0.340,
+                                    0.310, 0.595,
+                                    0.155, 0.070 };
 static const float2 whitePoint = WhitePoints::D65;
-static const float4x2 specs = float4x2(primaries[0],
-                                       primaries[1],
-                                       primaries[2],
-                                       whitePoint);
+static const float4x2 specs = float4x2( primaries[0],
+                                        primaries[1],
+                                        primaries[2],
+                                        whitePoint   );
 } // namespace ReShadeCMS::NTSCU
 
 namespace PAL {
-static const float3x2 primaries = float3x2(0.640, 0.330,
-                                           0.290, 0.600,
-                                           0.150, 0.060);
+static const float3x2 primaries = { 0.640, 0.330,
+                                    0.290, 0.600,
+                                    0.150, 0.060 };
 static const float2 whitePoint = WhitePoints::D65;
-static const float4x2 specs = float4x2(primaries[0],
-                                       primaries[1],
-                                       primaries[2],
-                                       whitePoint);
+static const float4x2 specs = float4x2( primaries[0],
+                                        primaries[1],
+                                        primaries[2],
+                                        whitePoint   );
 } // namespace ReShadeCMS::PAL
 
 namespace NTSCJ {
-static const float3x2 primaries = float3x2(0.670, 0.330,
-                                           0.210, 0.710,
-                                           0.140, 0.080);
+static const float3x2 primaries = { 0.670, 0.330,
+                                    0.210, 0.710,
+                                    0.140, 0.080 };
 static const float2 whitePoint = WhitePoints::D93;
-static const float4x2 specs = float4x2(primaries[0],
-                                       primaries[1],
-                                       primaries[2],
-                                       whitePoint);
+static const float4x2 specs = float4x2( primaries[0],
+                                        primaries[1],
+                                        primaries[2],
+                                        whitePoint   );
 } // namespace ReShadeCMS::NTSCJ
 
 namespace BT709 {
 static const float2 whitePoint = WhitePoints::D65;
-static const float3x2 primaries = float3x2(0.640, 0.330,
-                                           0.300, 0.600,
-                                           0.150, 0.060);
-static const float4x2 specs = float4x2(primaries[0],
-                                       primaries[1],
-                                       primaries[2],
-                                       whitePoint);
+static const float3x2 primaries = { 0.640, 0.330,
+                                    0.300, 0.600,
+                                    0.150, 0.060 };
+static const float4x2 specs = float4x2( primaries[0],
+                                        primaries[1],
+                                        primaries[2],
+                                        whitePoint   );
 
 float deriveY(float3 rgb)
 {
@@ -297,18 +296,18 @@ _AUTO_FUNC(_sRGB_INVERSE_EOTF, float);
 namespace scRGB {
 static const float2 whitePoint = BT709::whitePoint;
 static const float3x2 primaries = BT709::primaries;
-static const float4x2 specs = float4x2(primaries[0],
-                                       primaries[1],
-                                       primaries[2],
-                                       whitePoint);
+static const float4x2 specs = float4x2( primaries[0],
+                                        primaries[1],
+                                        primaries[2],
+                                        whitePoint   );
 static const float peak = 10000.0; // Technically no limit
 static const float diffuse = sRGB::diffuse;
 } // namespace ReShadeCMS::scRGB
 
 namespace G22 {
 static const float diffuse = BT2035::diffuse;
-static const float black = BT2035::black;
-static const float gamma = 2.2;
+static const float black   = BT2035::black;
+static const float gamma   = 2.2;
 
 #define _G22_EOTF(T1) \
 T1 EOTF(T1 e) \
@@ -328,20 +327,20 @@ _AUTO_FUNC(_G22_INVERSE_EOTF, float);
 
 namespace BT2020 {
 static const float2 whitePoint = WhitePoints::D65;
-static const float3x2 primaries = float3x2(0.708, 0.292,
-                                           0.170, 0.797,
-                                           0.131, 0.046);
-static const float4x2 specs = float4x2(primaries[0],
-                                       primaries[1],
-                                       primaries[2],
-                                       whitePoint);
+static const float3x2 primaries = { 0.708, 0.292,
+                                    0.170, 0.797,
+                                    0.131, 0.046 };
+static const float4x2 specs = float4x2( primaries[0],
+                                        primaries[1],
+                                        primaries[2],
+                                        whitePoint   );
 
 float3 toBT709(float3 rgb)
 {
 	static const float3x3 tra = deriveTRA(specs, BT709::specs);
-	static const float3x3 traTest = float3x3( 1.6605, -0.5876, -0.0728,
-	                                         -0.1246,  1.1329, -0.0083,
-	                                         -0.0182, -0.1006,  1.1187);
+	static const float3x3 traTest = {  1.6605, -0.5876, -0.0728,
+	                                  -0.1246,  1.1329, -0.0083,
+	                                  -0.0182, -0.1006,  1.1187 };
 
 	return mul(tra, rgb);
 };
@@ -351,9 +350,9 @@ namespace BT709 {
 float3 toBT2020(float3 rgb)
 {
 	static const float3x3 tra = deriveTRA(specs, BT2020::specs);
-	static const float3x3 traTest = float3x3(0.6274, 0.3293, 0.0433,
-	                                         0.0691, 0.9195, 0.0114,
-	                                         0.0164, 0.0880, 0.8956);
+	static const float3x3 traTest = { 0.6274, 0.3293, 0.0433,
+	                                  0.0691, 0.9195, 0.0114,
+	                                  0.0164, 0.0880, 0.8956 };
 
 	return mul(tra, rgb);
 };
@@ -362,10 +361,10 @@ float3 toBT2020(float3 rgb)
 namespace BT2100 {
 static const float2 whitePoint = BT2020::whitePoint;
 static const float3x2 primaries = BT2020::primaries;
-static const float4x2 specs = float4x2(primaries[0],
-                                       primaries[1],
-                                       primaries[2],
-                                       whitePoint);
+static const float4x2 specs = float4x2( primaries[0],
+                                        primaries[1],
+                                        primaries[2],
+                                        whitePoint   );
 static const float diffuse = 203.0;
 
 float deriveY(float3 rgb)
@@ -434,9 +433,9 @@ float iEOTF(float x)
 } // namespace ReShadeCMS::BT2100
 
 namespace RGB {
-static const float3x3 lmsCoeffs = float3x3(1688.0,  2146.0,   262.0,
-	                                    683.0,  2951.0,   462.0,
-	                                     99.0,   309.0,  3688.0) / 4096.0;
+static const float3x3 lmsCoeffs = float3x3( 1688.0,  2146.0,   262.0,
+                                             683.0,  2951.0,   462.0,
+                                              99.0,   309.0,  3688.0 ) / 4096.0;
 
 float3 toLMS(float3 rgb)
 {
@@ -452,10 +451,10 @@ float3 toRGB(float3 lms)
 }
 
 namespace PQ {
-static const float3x3 iCtCpCoeffs = float3x3( 2048.0,   2048.0,     0.0,
-                                              6610.0, -13613.0,  7003.0,
-                                             17933.0, -17390.0,  -543.0)
-                                             / 4096.0;
+static const float3x3 iCtCpCoeffs = float3x3(  2048.0,   2048.0,     0.0,
+                                               6610.0, -13613.0,  7003.0,
+                                              17933.0, -17390.0,  -543.0 )
+                                              / 4096.0;
 
 float3 toICtCp(float3 lms)
 {
@@ -465,10 +464,10 @@ float3 toICtCp(float3 lms)
 } // namespace ReShadeCMS::LMS::PQ
 
 namespace HLG {
-static const float3x3 iCtCpCoeffs = float3x3(2048.0,  2048.0,     0.0,
-                                             3625.0, -7465.0,  3840.0,
-                                             9500.0, -9212.0,  -288.0)
-                                             / 4096.0;
+static const float3x3 iCtCpCoeffs = float3x3( 2048.0,  2048.0,     0.0,
+                                              3625.0, -7465.0,  3840.0,
+                                              9500.0, -9212.0,  -288.0 )
+                                              / 4096.0;
 
 /*
 float3 toICtCp(float3 lms)
