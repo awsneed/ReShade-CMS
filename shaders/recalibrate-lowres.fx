@@ -1,4 +1,4 @@
-#include "ReCalibrate.fxh"
+#include "recalibrate.fxh"
 
 namespace ReCalibrate {
 namespace LowResSim {
