@@ -2,6 +2,12 @@
 
 #pragma once
 
+// ReShade versioning: 10000 * MAJOR + 100 * MINOR + REVISION
+#define MIN_RESHADE_VER 60900
+#if __RESHADE__ < MIN_RESHADE_VER
+	#error Shader requires ReShade MIN_RESHADE_VER or newer.
+#endif
+
 namespace ReShadeCMS {
 
 // Autocreate function macro statements for overloading multi-component
