@@ -1,6 +1,6 @@
-#include "ReShadeCMS.fxh"
+#include "ReCalibrate.fxh"
 
-namespace ReShadeCMS {
+namespace ReCalibrate {
 namespace AdjustLuminance {
 
 uniform float oldDiffuse < ui_type = "slider";
@@ -40,6 +40,6 @@ technique adjustLuminance < ui_label = "Adjust Luminance"; >
 }
 
 } // namespace Testing
-} // namespace ReShadeCMS
+} // namespace ReCalibrate
 
 // vim: filetype=shaderslang

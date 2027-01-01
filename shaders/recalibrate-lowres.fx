@@ -1,6 +1,6 @@
-#include "ReShadeCMS.fxh"
+#include "ReCalibrate.fxh"
 
-namespace ReShadeCMS {
+namespace ReCalibrate {
 namespace LowResSim {
 
 uniform float strength < ui_label = "Strength";
@@ -103,7 +103,7 @@ technique lowResSim < ui_label = "Low Resolution Simulator"; >
 
 }
 
-} // namespace ReShadeCMS::LowResSim
-} // namespace ReShadeCMS
+} // namespace ReCalibrate::LowResSim
+} // namespace ReCalibrate
 
 // vim: filetype=shaderslang

@@ -1,6 +1,6 @@
-#include "ReShadeCMS.fxh"
+#include "ReCalibrate.fxh"
 
-namespace ReShadeCMS {
+namespace ReCalibrate {
 namespace AdjustGamma {
 
 #if defined(BUFFER_IS_HDR)
@@ -48,7 +48,7 @@ technique adjustGamma < ui_label = "Adjust Gamma"; >
 	}
 }
 
-} // namespace ReShadeCMS::AdjustGamma
-} // namespace ReShadeCMS
+} // namespace ReCalibrate::AdjustGamma
+} // namespace ReCalibrate
 
 // vim: filetype=shaderslang

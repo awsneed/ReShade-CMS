@@ -1,6 +1,6 @@
-#include "ReShadeCMS.fxh"
+#include "ReCalibrate.fxh"
 
-namespace ReShadeCMS {
+namespace ReCalibrate {
 namespace EOTFCorrection {
 
 uniform uint srcEOTF < ui_type = "combo";
@@ -110,6 +110,6 @@ technique correctEOTF < ui_label = "EOTF Correction"; >
 }
 
 } // namespace EOTFCorrection
-} // namespace ReShadeCMS
+} // namespace ReCalibrate
 
 // vim: filetype=shaderslang

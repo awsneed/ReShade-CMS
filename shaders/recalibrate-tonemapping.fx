@@ -1,6 +1,6 @@
-#include "ReShadeCMS.fxh"
+#include "ReCalibrate.fxh"
 
-namespace ReShadeCMS {
+namespace ReCalibrate {
 namespace ToneMapping {
 
 #define MAPPING_SPACE_ICTCP  0
@@ -16,8 +16,8 @@ uniform uint mappingSpace < ui_type = "combo";
                             ui_label = "Mapping Space";
                             > = MAPPING_SPACE_ICTCP;
 
-#if !defined(RESHADECMS_DEFAULT_DISPLAY_WHITE)
-	#define RESHADECMS_DEFAULT_DISPLAY_WHITE 1000.0
+#if !defined(RECALIBRATE_DEFAULT_DISPLAY_WHITE)
+	#define RECALIBRATE_DEFAULT_DISPLAY_WHITE 1000.0
 #endif
 
 uniform float dstPeak < ui_type = "slider";
@@ -27,10 +27,10 @@ uniform float dstPeak < ui_type = "slider";
                         ui_label = "Peak White";
                         ui_category = "Display Settings";
                         ui_units = " nits";
-                        > = RESHADECMS_DEFAULT_DISPLAY_WHITE;
+                        > = RECALIBRATE_DEFAULT_DISPLAY_WHITE;
 
-#if !defined(RESHADECMS_DEFAULT_DISPLAY_BLACK)
-	#define RESHADECMS_DEFAULT_DISPLAY_BLACK 0.0
+#if !defined(RECALIBRATE_DEFAULT_DISPLAY_BLACK)
+	#define RECALIBRATE_DEFAULT_DISPLAY_BLACK 0.0
 #endif
 
 uniform float dstBlack < ui_type = "slider";
@@ -40,7 +40,7 @@ uniform float dstBlack < ui_type = "slider";
                          ui_label = "Black Level";
                          ui_category = "Display Settings";
                          ui_units = " nits";
-                         > = RESHADECMS_DEFAULT_DISPLAY_BLACK;
+                         > = RECALIBRATE_DEFAULT_DISPLAY_BLACK;
 
 uniform float srcPeak < ui_type = "slider";
                         ui_min = 80.0;
@@ -123,6 +123,6 @@ technique staticToneMap < ui_label = "BT.2408 Tone Mapping"; >
 #endif
 
 } // namespace ToneMapping
-} // namespace ReShadeCMS
+} // namespace ReCalibrate
 
 // vim: filetype=shaderslang

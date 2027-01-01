@@ -1,4 +1,4 @@
-# ReShade CMS
+# ReCalibrate
 
 Here be dragons
 
@@ -101,6 +101,6 @@ with it. It has been one of my favorite pieces of software for many years.
 - [x] ~~Re-organize code / Take another look or two at my initial macro-based
   typedef shenanigans~~
     - [x] ~~Specifically, figure out splitting up some of the uniforms out of the
-      main ReShadeCMS.fxh. Maybe multiple .fxh files?~~
+      main recalibrate.fxh. Maybe multiple .fxh files?~~
     - Removed the macro-based typedefs. Will probably continue to refactor code
       in the future to make it easier to understand and work with.

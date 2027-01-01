@@ -1,10 +1,10 @@
-#include "ReShadeCMS.fxh"
+#include "ReCalibrate.fxh"
 
-namespace ReShadeCMS {
+namespace ReCalibrate {
 namespace BlackLevelControl {
 
-#if !defined(RESHADECMS_DEFAULT_DISPLAY_WHITE)
-	#define RESHADECMS_DEFAULT_DISPLAY_WHITE 1000.0
+#if !defined(RECALIBRATE_DEFAULT_DISPLAY_WHITE)
+	#define RECALIBRATE_DEFAULT_DISPLAY_WHITE 1000.0
 #endif
 
 uniform float peak < ui_type = "slider";
@@ -13,10 +13,10 @@ uniform float peak < ui_type = "slider";
                      ui_max = 10000.0;
                      ui_label = "Peak White";
                      ui_units = " nits";
-                     > = RESHADECMS_DEFAULT_DISPLAY_WHITE;
+                     > = RECALIBRATE_DEFAULT_DISPLAY_WHITE;
 
-#if !defined(RESHADECMS_DEFAULT_DISPLAY_BLACK)
-	#define RESHADECMS_DEFAULT_DISPLAY_BLACK 0.0
+#if !defined(RECALIBRATE_DEFAULT_DISPLAY_BLACK)
+	#define RECALIBRATE_DEFAULT_DISPLAY_BLACK 0.0
 #endif
 
 uniform float black < ui_type = "slider";
@@ -25,7 +25,7 @@ uniform float black < ui_type = "slider";
                       ui_max = 5.0;
                       ui_label = "Black Level";
                       ui_units = " nits";
-                      > = RESHADECMS_DEFAULT_DISPLAY_BLACK;
+                      > = RECALIBRATE_DEFAULT_DISPLAY_BLACK;
 
 // Applies the BT.814 PQ black level adjustment for non-reference viewing
 // environments. Should be paired with a PLUGE black level pattern to set
@@ -71,7 +71,7 @@ technique blackLevelControl < ui_label = "PQ Black Level Control"; >
 	}
 }
 
-} // namespace ReShadeCMS::BlackLevelControl
-} // namespace ReShadeCMS
+} // namespace ReCalibrate::BlackLevelControl
+} // namespace ReCalibrate
 
 // vim: filetype=shaderslang

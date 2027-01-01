@@ -1,6 +1,6 @@
-#include "ReShadeCMS.fxh"
+#include "recalibrate.fxh"
 
-namespace ReShadeCMS {
+namespace ReCalibrate {
 namespace PLUGE {
 static const uint limited12BitBlack =  256;
 static const uint limited12BitWhite = 3760;
@@ -140,7 +140,7 @@ technique displayPLUGE < ui_label = "PLUGE"; >
 	}
 }
 
-} // namespace ReShadeCMS::PLUGE
-} // namespace ReShadeCMS
+} // namespace ReCalibrate::PLUGE
+} // namespace ReCalibrate
 
 // vim: filetype=shaderslang

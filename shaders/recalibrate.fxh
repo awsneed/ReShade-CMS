@@ -8,7 +8,7 @@
 	#error Shader requires ReShade MIN_RESHADE_VER or newer.
 #endif
 
-namespace ReShadeCMS {
+namespace ReCalibrate {
 
 // Autocreate function macro statements for overloading multi-component
 // versions. Commonly needed with transfer functions.
@@ -187,7 +187,7 @@ static const float2 D65 = { 0.31272, 0.32903 };
 //static const float2 D75 = { 0.29902, 0.31485 };
 static const float2 D93 = { 0.28315, 0.29711 };
 //static const float2 E =   { 0.33333, 0.33333 };
-}; // namespace ReShadeCMS::WhitePoints
+}; // namespace ReCalibrate::WhitePoints
 
 namespace NTSCU {
 static const float3x2 primaries = { 0.630, 0.340,
@@ -198,7 +198,7 @@ static const float4x2 specs = float4x2( primaries[0],
                                         primaries[1],
                                         primaries[2],
                                         whitePoint   );
-} // namespace ReShadeCMS::NTSCU
+} // namespace ReCalibrate::NTSCU
 
 namespace PAL {
 static const float3x2 primaries = { 0.640, 0.330,
@@ -209,7 +209,7 @@ static const float4x2 specs = float4x2( primaries[0],
                                         primaries[1],
                                         primaries[2],
                                         whitePoint   );
-} // namespace ReShadeCMS::PAL
+} // namespace ReCalibrate::PAL
 
 namespace NTSCJ {
 static const float3x2 primaries = { 0.670, 0.330,
@@ -220,7 +220,7 @@ static const float4x2 specs = float4x2( primaries[0],
                                         primaries[1],
                                         primaries[2],
                                         whitePoint   );
-} // namespace ReShadeCMS::NTSCJ
+} // namespace ReCalibrate::NTSCJ
 
 namespace BT709 {
 static const float2 whitePoint = WhitePoints::D65;
@@ -237,12 +237,12 @@ float deriveY(float3 rgb)
 	static const float3x3 npm = deriveNPM(specs);
 	return dot(npm[1], rgb);
 };
-} // namespace ReShadeCMS::BT709
+} // namespace ReCalibrate::BT709
 
 namespace BT2035 {
 static const float diffuse = 100.0;
 static const float black   = 0.0;
-} // namespace ReShadeCMS::BT2035
+} // namespace ReCalibrate::BT2035
 
 namespace BT1886 {
 static const float diffuse = BT2035::diffuse;
@@ -264,7 +264,7 @@ T1 iEOTF(const T1 e) \
 };
 _AUTO_FUNC(_BT1886_INVERSE_EOTF, float);
 
-} // namespace ReShadeCMS::BT1886
+} // namespace ReCalibrate::BT1886
 
 namespace sRGB {
 static const float diffuse = 80.0;
@@ -297,7 +297,7 @@ T1 iEOTF(const T1 e) \
 };
 _AUTO_FUNC(_sRGB_INVERSE_EOTF, float);
 
-} // namespace ReShadeCMS::sRGB
+} // namespace ReCalibrate::sRGB
 
 namespace scRGB {
 static const float2 whitePoint = BT709::whitePoint;
@@ -308,7 +308,7 @@ static const float4x2 specs = float4x2( primaries[0],
                                         whitePoint   );
 static const float peak = 10000.0; // Technically no limit
 static const float diffuse = sRGB::diffuse;
-} // namespace ReShadeCMS::scRGB
+} // namespace ReCalibrate::scRGB
 
 namespace G22 {
 static const float diffuse = BT2035::diffuse;
@@ -329,7 +329,7 @@ T1 iEOTF(T1 e) \
 };
 _AUTO_FUNC(_G22_INVERSE_EOTF, float);
 
-} // namespace ReShadeCMS::Gamma22
+} // namespace ReCalibrate::Gamma22
 
 namespace BT2020 {
 static const float2 whitePoint = WhitePoints::D65;
@@ -350,7 +350,7 @@ float3 toBT709(float3 rgb)
 
 	return mul(tra, rgb);
 };
-} // namespace ReShadeCMS::BT2020
+} // namespace ReCalibrate::BT2020
 
 namespace BT709 {
 float3 toBT2020(float3 rgb)
@@ -362,7 +362,7 @@ float3 toBT2020(float3 rgb)
 
 	return mul(tra, rgb);
 };
-} // namespace ReShadeCMS::BT709
+} // namespace ReCalibrate::BT709
 
 namespace BT2100 {
 static const float2 whitePoint = BT2020::whitePoint;
@@ -409,7 +409,7 @@ _AUTO_FUNC(_PQ_INVERSE_EOTF, float);
 
 
 
-} // namespace ReShadeCMS::BT2100::PQ
+} // namespace ReCalibrate::BT2100::PQ
 
 namespace HLG {
 static const float peak = 1000.0;
@@ -435,8 +435,8 @@ float iEOTF(float x)
 {
 	return x;
 }
-} // namespace ReShadeCMS::BT2100::HLG
-} // namespace ReShadeCMS::BT2100
+} // namespace ReCalibrate::BT2100::HLG
+} // namespace ReCalibrate::BT2100
 
 namespace RGB {
 static const float3x3 lmsCoeffs = float3x3( 1688.0,  2146.0,   262.0,
@@ -447,7 +447,7 @@ float3 toLMS(float3 rgb)
 {
 	return mul(lmsCoeffs, rgb);
 };
-} // namespace ReShadeCMS::RGB
+} // namespace ReCalibrate::RGB
 
 namespace LMS {
 float3 toRGB(float3 lms)
@@ -467,7 +467,7 @@ float3 toICtCp(float3 lms)
 	return mul(iCtCpCoeffs, BT2100::PQ::iEOTF(lms));
 };
 
-} // namespace ReShadeCMS::LMS::PQ
+} // namespace ReCalibrate::LMS::PQ
 
 namespace HLG {
 static const float3x3 iCtCpCoeffs = float3x3( 2048.0,  2048.0,     0.0,
@@ -485,8 +485,8 @@ float3 toICtCp(float3 lms)
 {
 	return lms;
 }
-} // namespace ReShadeCMS::LMS::HLG
-} // namespace ReShadeCMS::LMS
+} // namespace ReCalibrate::LMS::HLG
+} // namespace ReCalibrate::LMS
 
 namespace ICtCp {
 // ICtCp deals with 16-bit linear RGB
@@ -500,7 +500,7 @@ float3 toLMS(float3 iCtCp)
 
 	return BT2100::PQ::EOTF(mul(lmsCoeffs, iCtCp));
 };
-} // namespace ReShadeCMS::ICtCp::PQ
+} // namespace ReCalibrate::ICtCp::PQ
 
 namespace HLG {
 float3 toLMS(float3 iCtCp)
@@ -509,9 +509,9 @@ float3 toLMS(float3 iCtCp)
 
 	return HLG::EOTF(mul(lmsCoeffs, iCtCp));
 };
-} // namespace ReShadeCMS::ICtCp::HLG
+} // namespace ReCalibrate::ICtCp::HLG
 
-} // namespace ReShadeCMS::ICtCp
+} // namespace ReCalibrate::ICtCp
 
 namespace ToneMapping {
 #define _BT2408_T(T1) \
@@ -609,7 +609,7 @@ float3 inMaxRGB(float3 rgb, float dstPeak, float dstBlack,
 	return (m2 / m1) * rgb;
 };
 
-} // namespace ReShadeCMS::ToneMapping
+} // namespace ReCalibrate::ToneMapping
 
 // Does nothing in SDR (no point), but in HDR will switch the normalization of
 // values between different colour space formats. For example: convertNorm(rgb,
@@ -790,7 +790,7 @@ float deriveY(const float3 rgb)
 	}
 };
 
-} // namespace ReShadeCMS::Buffer
+} // namespace ReCalibrate::Buffer
 
 namespace PLUGE {
 // TODO: Well, this is partly some BT2100-specific info. So probably need to
@@ -808,8 +808,8 @@ static const float higherLevel          = (3760.0 - narrowBlack) / narrowRange;
 static const float slightlyDarkerLevel  = ( 192.0 - narrowBlack) / narrowRange;
 static const float slightlyLighterLevel = ( 320.0 - narrowBlack) / narrowRange;
 #endif
-} // namespace ReShadeCMS::PLUGE
+} // namespace ReCalibrate::PLUGE
 
-} // namespace ReShadeCMS
+} // namespace ReCalibrate
 
 // vim: filetype=shaderslang
