@@ -125,4 +125,3 @@ technique staticToneMap < ui_label = "BT.2408 Tone Mapping"; >
 } // namespace ToneMapping
 } // namespace ReCalibrate
 
-// vim: filetype=hlsl

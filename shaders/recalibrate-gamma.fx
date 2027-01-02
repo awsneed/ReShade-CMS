@@ -51,4 +51,3 @@ technique adjustGamma < ui_label = "Adjust Gamma"; >
 } // namespace ReCalibrate::AdjustGamma
 } // namespace ReCalibrate
 
-// vim: filetype=hlsl

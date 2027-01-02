@@ -106,4 +106,3 @@ technique lowResSim < ui_label = "Low Resolution Simulator"; >
 } // namespace ReCalibrate::LowResSim
 } // namespace ReCalibrate
 
-// vim: filetype=hlsl

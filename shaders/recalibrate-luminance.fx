@@ -42,4 +42,3 @@ technique adjustLuminance < ui_label = "Adjust Luminance"; >
 } // namespace AdjustLuminance
 } // namespace ReCalibrate
 
-// vim: filetype=hlsl

@@ -812,4 +812,3 @@ static const float slightlyLighterLevel = ( 320.0 - narrowBlack) / narrowRange;
 
 } // namespace ReCalibrate
 
-// vim: filetype=hlsl
